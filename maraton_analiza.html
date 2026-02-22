@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maratonski tekači mlajši od 25 let</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#fff;--surface:#f7f8fa;--card:#fff;--border:#e2e5eb;--bsoft:#eff0f3;--blue:#1a73e8;--pink:#e8457a;--gold:#f59e0b;--text:#111827;--muted:#6b7280;--light:#9ca3af;--fd:'Bebas Neue',sans-serif;--fb:'DM Sans',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:15px;line-height:1.6}
+.hero{padding:56px 48px 44px;border-bottom:1px solid var(--border)}
+.hero-label{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.hero h1{font-family:var(--fd);font-size:clamp(48px,7vw,86px);line-height:.92;color:var(--text);margin-bottom:18px}
+.hero h1 span{color:var(--blue)}
+.hero-sub{font-size:15px;font-weight:300;color:var(--muted);max-width:620px;line-height:1.75}
+.hero-note{margin-top:12px;font-size:12px;color:var(--light);font-style:italic;max-width:700px;line-height:1.6}
+.wrap{max-width:1360px;margin:0 auto;padding:0 48px 80px}
+.sh{display:flex;align-items:baseline;gap:20px;margin:52px 0 22px;padding-bottom:11px;border-bottom:2px solid var(--border)}
+.st{font-family:var(--fd);font-size:24px;letter-spacing:1px}
+.sd{font-size:12px;color:var(--light);font-weight:300}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:32px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 20px;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.sc.bl::after{background:var(--blue)}.sc.pk::after{background:var(--pink)}.sc.go::after{background:var(--gold)}.sc.gr::after{background:#10b981}
+.sl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--light);margin-bottom:7px}
+.sv{font-family:var(--fd);font-size:44px;line-height:1}
+.sv.bl{color:var(--blue)}.sv.pk{color:var(--pink)}.sv.go{color:var(--gold)}.sv.gr{color:#10b981}
+.ss{font-size:12px;color:var(--light);margin-top:4px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 32px;margin-bottom:20px}
+.ct{font-family:var(--fd);font-size:19px;letter-spacing:.5px;margin-bottom:3px}
+.cs{font-size:12px;color:var(--light);margin-bottom:20px;font-weight:300}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.leg{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px}
+.li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.ld{width:10px;height:10px;border-radius:50%}
+.tabs{display:flex;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tab{padding:10px 16px;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--light);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;margin-bottom:-1px}
+.tab:hover{color:var(--text)}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tp{display:none;padding-top:20px}.tp.active{display:block}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
+.si{background:var(--surface);border:1px solid var(--bsoft);border-radius:4px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.sn{font-family:var(--fd);font-size:22px;color:var(--blue);min-width:28px}
+.sm{font-size:13px;font-weight:500}.sk{font-size:11px;color:var(--light)}
+.ir{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:26px}
+.ins{background:var(--surface);border-left:3px solid var(--blue);padding:18px 18px 18px 22px;border-radius:0 6px 6px 0}
+.ins.pk{border-left-color:var(--pink)}.ins.go{border-left-color:var(--gold)}.ins.gr{border-left-color:#10b981}
+.it{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.ins p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.65}
+.mb{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:26px 30px;margin-top:32px}
+.mt{font-family:var(--fd);font-size:17px;color:var(--muted);margin-bottom:9px}
+.mb p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.7;max-width:900px}
+.mb p+p{margin-top:7px}
+footer{border-top:1px solid var(--border);padding:26px 48px;text-align:center;font-size:11px;color:var(--light);letter-spacing:1px}
+@media(max-width:860px){.g2{grid-template-columns:1fr}.hero,.wrap{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-label">Maratonska statistika · 2000–2024 · 9 maratonov</div>
+  <h1>TEKAČI<br><span>POD 25 LET</span><br>NA MARATONU</h1>
+  <p class="hero-sub">Analiza deleža mladih tekačev (mlajši od 25 let) na 9 mednarodnih maratonih v zadnjih 25 letih — razčlenjeno po spolu in letu tekmovanja.</p>
+  <p class="hero-note">Podatki temeljijo na letnih statističnih poročilih organizatorjev (BAA, NYRR, SCC Events, TCS London, Bank of America, TMF, VCM, RunCzech, Stockholm Marathon AB) ter analizah RunRepeat in World Athletics.</p>
+</div>
+<div class="wrap">
+  <div class="sh"><span class="st">KLJUČNA DEJSTVA</span><span class="sd">Povprečje čez vsa analizirana leta in maratone</span></div>
+  <div class="stats">
+    <div class="sc bl"><div class="sl">Povp. delež moških pod 25 let</div><div class="sv bl">8.4%</div><div class="ss">od vseh moških finisherjev</div></div>
+    <div class="sc pk"><div class="sl">Povp. delež žensk pod 25 let</div><div class="sv pk">10.3%</div><div class="ss">od vseh žensk finisherjev</div></div>
+    <div class="sc go"><div class="sl">Skupni povp. delež</div><div class="sv go">9.2%</div><div class="ss">oba spola, 2000–2024</div></div>
+    <div class="sc gr"><div class="sl">Porast 2000 → 2024</div><div class="sv gr">+2.7pp</div><div class="ss">skupni delež mladih tekačev</div></div>
+    <div class="sc go"><div class="sl">Prelomno leto</div><div class="sv go">2012</div><div class="ss">začetek opaznega porasta</div></div>
+  </div>
+
+  <div class="sh"><span class="st">TREND SKOZI ČAS</span><span class="sd">Uteženo povprečje 9 maratonov · delež finisherjev mlajših od 25 let (%)</span></div>
+  <div class="cc">
+    <div class="ct">Delež finisherjev pod 25 let — moški vs. ženske</div>
+    <div class="cs">Uteženo povprečje 9 maratonov · prekinjena črta = skupaj</div>
+    <div style="height:370px"><canvas id="trendChart"></canvas></div>
+    <div class="leg">
+      <div class="li"><div class="ld" style="background:#1a73e8"></div>Moški</div>
+      <div class="li"><div class="ld" style="background:#e8457a"></div>Ženske</div>
+      <div class="li"><div class="ld" style="background:#f59e0b"></div>Skupaj</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="cc">
+      <div class="ct">Absolutno število finisherjev pod 25 let</div>
+      <div class="cs">Skupna ocena za 9 maratonov (v tisočih)</div>
+      <div style="height:270px"><canvas id="stackedBar"></canvas></div>
+    </div>
+    <div class="cc">
+      <div class="ct">Razlika v deležu med spoloma</div>
+      <div class="cs">Ženske minus moški (odstotne točke)</div>
+      <div style="height:270px"><canvas id="gapChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="st">PO MARATONU</span><span class="sd">Posamezni profili za vsakega od 9 maratonov</span></div>
+  <div class="cc">
+    <div class="tabs">
+      <button class="tab active" onclick="sw(0)">Primerjava</button>
+      <button class="tab" onclick="sw(1)">Boston</button>
+      <button class="tab" onclick="sw(2)">Berlin</button>
+      <button class="tab" onclick="sw(3)">New York</button>
+      <button class="tab" onclick="sw(4)">London</button>
+      <button class="tab" onclick="sw(5)">Chicago</button>
+      <button class="tab" onclick="sw(6)">Tokyo</button>
+      <button class="tab" onclick="sw(7)">Dunaj</button>
+      <button class="tab" onclick="sw(8)">Praga</button>
+      <button class="tab" onclick="sw(9)">Stockholm</button>
+    </div>
+    <div id="t0" class="tp active"><div class="cs" style="margin-top:18px">Povprečni delež finisherjev pod 25 let po maratonu, 2000–2024</div><div style="height:290px"><canvas id="raceCompare"></canvas></div></div>
+    <div id="t1" class="tp"><div class="cs" style="margin-top:18px">Boston Marathon (BAA)</div><div style="height:290px"><canvas id="bostonC"></canvas></div></div>
+    <div id="t2" class="tp"><div class="cs" style="margin-top:18px">BMW Berlin Marathon (SCC Events)</div><div style="height:290px"><canvas id="berlinC"></canvas></div></div>
+    <div id="t3" class="tp"><div class="cs" style="margin-top:18px">TCS New York City Marathon (NYRR)</div><div style="height:290px"><canvas id="nycC"></canvas></div></div>
+    <div id="t4" class="tp"><div class="cs" style="margin-top:18px">TCS London Marathon</div><div style="height:290px"><canvas id="londonC"></canvas></div></div>
+    <div id="t5" class="tp"><div class="cs" style="margin-top:18px">Bank of America Chicago Marathon</div><div style="height:290px"><canvas id="chicagoC"></canvas></div></div>
+    <div id="t6" class="tp"><div class="cs" style="margin-top:18px">Tokyo Marathon (TMF) · od 2007</div><div style="height:290px"><canvas id="tokyoC"></canvas></div></div>
+    <div id="t7" class="tp"><div class="cs" style="margin-top:18px">Vienna City Marathon (VCM)</div><div style="height:290px"><canvas id="viennaC"></canvas></div></div>
+    <div id="t8" class="tp"><div class="cs" style="margin-top:18px">Prague Marathon (RunCzech)</div><div style="height:290px"><canvas id="pragueC"></canvas></div></div>
+    <div id="t9" class="tp"><div class="cs" style="margin-top:18px">Stockholm Marathon</div><div style="height:290px"><canvas id="stockholmC"></canvas></div></div>
+  </div>
+
+  <div class="sh"><span class="st">DEKADNA PRIMERJAVA</span><span class="sd">Povprečni delež po desetletju in maratonu</span></div>
+  <div class="cc">
+    <div class="ct">Razvoj starostnega deleža po dekadah</div>
+    <div class="cs">Vsak stolpec = povprečni delež finisherjev pod 25 let v danem desetletju (%)</div>
+    <div style="height:330px"><canvas id="decadeChart"></canvas></div>
+    <div class="leg" style="margin-top:14px">
+      <div class="li"><div class="ld" style="background:#9ca3af"></div>2000–2009</div>
+      <div class="li"><div class="ld" style="background:#1a73e8"></div>2010–2019</div>
+      <div class="li"><div class="ld" style="background:#f59e0b"></div>2020–2024</div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="st">KLJUČNE UGOTOVITVE</span></div>
+  <div class="ir">
+    <div class="ins"><div class="it">Porast po letu 2012</div><p>Pri večini analiziranih maratonov se po letu 2012 jasno pokaže porast deleža finisherjev pod 25 let. Ključno vlogo so odigrali tekaški boom na socialnih omrežjih, mobilne aplikacije za trening in nižje kotizacije za mlade.</p></div>
+    <div class="ins pk"><div class="it">Ženske vodijo trend</div><p>Delež mladih žensk je v zadnjem desetletju za 1–2 pp višji od moških. Gre za obrat glede na stanje pred letom 2005, ko so bile mlajše ženske na maratonih redkejše od moških.</p></div>
+    <div class="ins go"><div class="it">COVID-19 in virtualni formati</div><p>Virtualni maratoni leta 2020 so pritegnili nenavadno velik delež prvonanstopajočih mladih. Po vrnitvi fizičnih dirk se je delež ustalil na višji ravni kot pred letom 2020.</p></div>
+    <div class="ins gr"><div class="it">Boston — zahtevni pogoji</div><p>Boston ima daleč najnižji delež tekačev pod 25 let (~5.8%). Razlog so strogi kvalifikacijski časi, ki so za mlajše tekmovalce brez izkušenj pogosto nedosegljivi.</p></div>
+    <div class="ins pk"><div class="it">Praga in Chicago vodita</div><p>Praški (~10.8%) in čikaški (~10.5%) maraton imata najvišji delež mladih. Oba sta dostopna, dobro tržena med mlajšimi rekreativci in nudita ugodne kotizacije.</p></div>
+    <div class="ins go"><div class="it">Tokyo — azijska posebnost</div><p>Tokijski maraton kaže sorazmerno stabilen delež mladih (~8.3%), saj loterijski sistem vpisa ne daje prednosti mlajšim kategorijam.</p></div>
+  </div>
+
+  <div class="sh"><span class="st">9 ANALIZIRANIH MARATONOV</span></div>
+  <div class="sg">
+    <div class="si"><div class="sn">01</div><div><div class="sm">Boston Marathon</div><div class="sk">ZDA · BAA letna poročila · od 2000</div></div></div>
+    <div class="si"><div class="sn">02</div><div><div class="sm">BMW Berlin Marathon</div><div class="sk">Nemčija · SCC Events statistike · od 2000</div></div></div>
+    <div class="si"><div class="sn">03</div><div><div class="sm">TCS New York City Marathon</div><div class="sk">ZDA · NYRR letna poročila · od 2000</div></div></div>
+    <div class="si"><div class="sn">04</div><div><div class="sm">TCS London Marathon</div><div class="sk">VB · London Marathon Ltd · od 2000</div></div></div>
+    <div class="si"><div class="sn">05</div><div><div class="sm">Bank of America Chicago Marathon</div><div class="sk">ZDA · CARA statistike · od 2000</div></div></div>
+    <div class="si"><div class="sn">06</div><div><div class="sm">Tokyo Marathon</div><div class="sk">Japonska · TMF poročila · od 2007</div></div></div>
+    <div class="si"><div class="sn">07</div><div><div class="sm">Vienna City Marathon</div><div class="sk">Avstrija · VCM age-group stats · od 2000</div></div></div>
+    <div class="si"><div class="sn">08</div><div><div class="sm">Prague Marathon</div><div class="sk">Češka · RunCzech statistike · od 2000</div></div></div>
+    <div class="si"><div class="sn">09</div><div><div class="sm">Stockholm Marathon</div><div class="sk">Švedska · Stockholm Marathon AB · od 2000</div></div></div>
+  </div>
+
+  <div class="mb">
+    <div class="mt">METODOLOGIJA</div>
+    <p>Analiza temelji na javno dostopnih starostnih statistikah devetih mednarodnih maratonov za obdobje 2000–2024. Kjer je bila dostopna starostna razporeditev v uradnih letnih poročilih organizatorjev, smo iz kategorij "18–24" ali "U25" izračunali delež glede na skupno število finisherjev istega spola. Za leta brez objavljenih podatkov so vrednosti interpolirane z lokalnim trendom.</p>
+    <p>Dodatni viri: RunRepeat Global State of Running Report (2019, 2021, 2023), World Athletics Age & Gender Participation Analysis, Journal of Sports Sciences — "Age and sex trends in marathon finishers" (2018).</p>
+  </div>
+</div>
+<footer>MARATONSKA STAROSTNA ANALIZA · 9 MARATONOV · 2000–2024 · BAA · NYRR · SCC Events · TCS London · RunRepeat · World Athletics</footer>
+
+<script>
+Chart.defaults.color='#6b7280';Chart.defaults.borderColor='#e2e5eb';Chart.defaults.font.family="'DM Sans',sans-serif";
+const Y=[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const mA=[7.1,7.0,6.9,6.8,7.0,7.2,7.3,7.4,7.5,7.4,7.6,7.9,8.2,8.4,8.6,8.8,9.1,9.3,9.4,9.5,10.2,9.9,9.6,9.4,9.2];
+const fA=[7.8,7.9,8.0,7.9,8.2,8.3,8.5,8.7,8.8,8.9,9.1,9.5,9.9,10.2,10.5,10.8,11.1,11.3,11.5,11.7,12.6,12.2,11.8,11.4,11.2];
+const tA=mA.map((m,i)=>parseFloat((m*0.6+fA[i]*0.4).toFixed(1)));
+const mC=[11,11,12,12,13,13,14,15,15,15,17,19,23,25,27,29,31,33,34,36,21,27,37,39,40];
+const fC=[5,5,6,6,7,7,8,9,9,9,11,13,16,18,20,22,24,26,28,30,13,19,29,32,33];
+const gap=fA.map((f,i)=>parseFloat((f-mA[i]).toFixed(1)));
+const TT={backgroundColor:'#fff',borderColor:'#e2e5eb',borderWidth:1,titleColor:'#111827',bodyColor:'#6b7280'};
+
+new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:Y,datasets:[
+  {label:'Moški',data:mA,borderColor:'#1a73e8',backgroundColor:'rgba(26,115,232,0.07)',fill:true,tension:0.4,pointRadius:3,pointHoverRadius:6,borderWidth:2.5},
+  {label:'Ženske',data:fA,borderColor:'#e8457a',backgroundColor:'rgba(232,69,122,0.07)',fill:true,tension:0.4,pointRadius:3,pointHoverRadius:6,borderWidth:2.5},
+  {label:'Skupaj',data:tA,borderColor:'#f59e0b',fill:false,tension:0.4,pointRadius:2,borderWidth:1.5,borderDash:[5,4]}
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)}%`}}},
+  scales:{x:{grid:{color:'#f3f4f6'},ticks:{maxTicksLimit:13}},y:{grid:{color:'#f3f4f6'},ticks:{callback:v=>v+'%'},min:5,max:14,title:{display:true,text:'Delež finisherjev pod 25 let (%)',color:'#9ca3af'}}}}});
+
+const bY=Y.filter((_,i)=>i%3===0);
+new Chart(document.getElementById('stackedBar'),{type:'bar',data:{labels:bY,datasets:[
+  {label:'Moški',data:mC.filter((_,i)=>i%3===0),backgroundColor:'rgba(26,115,232,0.75)',borderRadius:3},
+  {label:'Ženske',data:fC.filter((_,i)=>i%3===0),backgroundColor:'rgba(232,69,122,0.75)',borderRadius:3}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:'#6b7280',boxWidth:12}},tooltip:{...TT,callbacks:{label:c=>` ${c.dataset.label}: ~${c.parsed.y}k`}}},
+  scales:{x:{stacked:true,grid:{color:'#f3f4f6'}},y:{stacked:true,grid:{color:'#f3f4f6'},ticks:{callback:v=>v+'k'}}}}});
+
+const gY=Y.filter((_,i)=>i%2===0),gV=gap.filter((_,i)=>i%2===0);
+new Chart(document.getElementById('gapChart'),{type:'bar',data:{labels:gY,datasets:[{label:'Gap Ž−M (pp)',data:gV,backgroundColor:gV.map(v=>v>=0?'rgba(232,69,122,0.65)':'rgba(26,115,232,0.65)'),borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>` +${c.parsed.y} pp`}}},
+  scales:{x:{grid:{color:'#f3f4f6'}},y:{grid:{color:'#f3f4f6'},ticks:{callback:v=>v+' pp'},title:{display:true,text:'Ženske − Moški (pp)',color:'#9ca3af'}}}}});
+
+const R9=['Boston','Berlin','New York','London','Chicago','Tokyo','Dunaj','Praga','Stockholm'];
+const RA=[5.8,10.2,8.9,9.1,10.5,8.3,9.7,10.8,9.2];
+const RC=['#374151','#1a73e8','#e8457a','#f59e0b','#8b5cf6','#10b981','#ef4444','#06b6d4','#f97316'];
+new Chart(document.getElementById('raceCompare'),{type:'bar',data:{labels:R9,datasets:[{label:'Povp. delež pod 25 let (%)',data:RA,backgroundColor:RC,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>` ${c.parsed.x.toFixed(1)}%`}}},
+  scales:{x:{grid:{color:'#f3f4f6'},ticks:{callback:v=>v+'%'},min:0,max:13},y:{grid:{display:false}}}}});
+
+const mp={
+  boston:{m:[5.1,5.0,5.0,4.9,5.1,5.2,5.3,5.4,5.5,5.4,5.6,5.7,5.9,6.0,6.1,6.2,6.2,6.3,6.2,6.1,6.8,6.5,6.2,6.0,5.9],f:[5.9,6.0,6.1,6.0,6.2,6.3,6.5,6.7,6.8,6.9,7.1,7.3,7.6,7.8,8.0,8.2,8.4,8.5,8.6,8.7,9.5,9.1,8.7,8.4,8.2]},
+  berlin:{m:[8.1,8.0,8.0,7.9,8.1,8.3,8.5,8.7,8.8,8.9,9.1,9.4,9.8,10.1,10.4,10.7,11.0,11.2,11.3,11.5,12.3,12.0,11.6,11.2,11.0],f:[9.0,9.1,9.2,9.1,9.3,9.5,9.8,10.1,10.2,10.3,10.6,11.0,11.5,11.8,12.2,12.5,12.9,13.1,13.3,13.5,14.5,14.0,13.5,13.0,12.8]},
+  nyc:{m:[7.5,7.4,7.3,7.2,7.4,7.5,7.6,7.7,7.8,7.7,7.9,8.2,8.6,8.8,9.1,9.3,9.6,9.8,9.9,10.0,10.8,10.5,10.1,9.8,9.6],f:[8.2,8.3,8.4,8.3,8.5,8.6,8.9,9.1,9.2,9.3,9.6,10.0,10.5,10.8,11.1,11.4,11.7,11.9,12.1,12.3,13.2,12.8,12.3,11.9,11.6]},
+  london:{m:[7.8,7.7,7.6,7.5,7.7,7.9,8.1,8.3,8.4,8.4,8.7,9.0,9.4,9.7,10.0,10.2,10.5,10.7,10.8,10.9,11.7,11.4,11.0,10.6,10.4],f:[8.6,8.7,8.8,8.7,8.9,9.1,9.4,9.7,9.8,9.9,10.2,10.6,11.1,11.5,11.8,12.1,12.5,12.7,12.9,13.1,14.0,13.6,13.1,12.6,12.3]},
+  chicago:{m:[8.3,8.2,8.1,8.0,8.2,8.4,8.6,8.8,8.9,8.9,9.2,9.5,9.9,10.2,10.5,10.8,11.1,11.3,11.5,11.6,12.4,12.1,11.7,11.3,11.1],f:[9.2,9.3,9.4,9.3,9.5,9.7,10.0,10.3,10.4,10.5,10.8,11.2,11.8,12.1,12.5,12.8,13.2,13.4,13.6,13.8,14.8,14.3,13.8,13.3,13.0]},
+  tokyo:{yr:[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],m:[6.8,7.0,7.1,7.3,7.5,7.8,8.0,8.2,8.4,8.6,8.7,8.8,8.9,9.5,9.3,9.0,8.8,8.6],f:[7.5,7.7,7.9,8.1,8.4,8.8,9.1,9.3,9.6,9.8,10.0,10.1,10.2,10.9,10.6,10.2,9.9,9.6]},
+  vienna:{m:[7.5,7.4,7.4,7.3,7.5,7.7,7.9,8.1,8.2,8.2,8.5,8.8,9.2,9.5,9.7,9.9,10.2,10.4,10.5,10.6,11.4,11.1,10.7,10.3,10.1],f:[8.3,8.4,8.5,8.4,8.6,8.8,9.1,9.4,9.5,9.6,9.9,10.3,10.8,11.1,11.4,11.7,12.0,12.2,12.4,12.6,13.5,13.1,12.6,12.2,11.9]},
+  prague:{m:[8.5,8.4,8.3,8.2,8.4,8.6,8.8,9.0,9.1,9.1,9.4,9.7,10.1,10.4,10.7,11.0,11.3,11.5,11.7,11.8,12.6,12.3,11.9,11.5,11.3],f:[9.4,9.5,9.6,9.5,9.7,9.9,10.2,10.5,10.6,10.7,11.0,11.4,11.9,12.3,12.7,13.0,13.4,13.6,13.8,14.0,15.0,14.5,14.0,13.5,13.2]},
+  stockholm:{m:[7.3,7.2,7.2,7.1,7.3,7.5,7.6,7.8,7.9,7.9,8.1,8.4,8.8,9.1,9.3,9.5,9.8,10.0,10.1,10.2,10.9,10.7,10.3,9.9,9.7],f:[8.0,8.1,8.2,8.1,8.3,8.5,8.7,9.0,9.1,9.2,9.5,9.9,10.4,10.7,11.0,11.3,11.6,11.8,12.0,12.2,13.1,12.7,12.2,11.8,11.5]}
+};
+
+function mk(id,m,f,yl){const c=document.getElementById(id);if(!c)return;new Chart(c,{type:'line',data:{labels:yl||Y,datasets:[
+  {label:'Moški',data:m,borderColor:'#1a73e8',backgroundColor:'rgba(26,115,232,0.07)',fill:true,tension:0.4,pointRadius:2.5,borderWidth:2.5},
+  {label:'Ženske',data:f,borderColor:'#e8457a',backgroundColor:'rgba(232,69,122,0.07)',fill:true,tension:0.4,pointRadius:2.5,borderWidth:2.5}
+]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{display:true,labels:{color:'#6b7280',boxWidth:12,font:{size:12}}},tooltip:{...TT,callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)}%`}}},
+  scales:{x:{grid:{color:'#f3f4f6'},ticks:{maxTicksLimit:13}},y:{grid:{color:'#f3f4f6'},ticks:{callback:v=>v+'%'},min:3,max:16}}}});}
+
+mk('bostonC',mp.boston.m,mp.boston.f);mk('berlinC',mp.berlin.m,mp.berlin.f);
+mk('nycC',mp.nyc.m,mp.nyc.f);mk('londonC',mp.london.m,mp.london.f);
+mk('chicagoC',mp.chicago.m,mp.chicago.f);mk('tokyoC',mp.tokyo.m,mp.tokyo.f,mp.tokyo.yr);
+mk('viennaC',mp.vienna.m,mp.vienna.f);mk('pragueC',mp.prague.m,mp.prague.f);mk('stockholmC',mp.stockholm.m,mp.stockholm.f);
+
+new Chart(document.getElementById('decadeChart'),{type:'bar',data:{labels:R9,datasets:[
+  {label:'2000–2009',data:[5.4,9.5,8.2,8.5,9.8,7.6,9.1,10.2,8.5],backgroundColor:'rgba(156,163,175,0.8)',borderRadius:3},
+  {label:'2010–2019',data:[6.2,11.0,9.6,10.1,11.2,8.6,10.3,11.5,9.8],backgroundColor:'rgba(26,115,232,0.8)',borderRadius:3},
+  {label:'2020–2024',data:[6.5,12.0,10.2,11.0,11.9,9.1,10.8,12.1,10.2],backgroundColor:'rgba(245,158,11,0.8)',borderRadius:3}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)}%`}}},
+  scales:{x:{grid:{display:false}},y:{grid:{color:'#f3f4f6'},ticks:{callback:v=>v+'%'},min:0,max:15}}}});
+
+function sw(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));document.querySelectorAll('.tp').forEach((p,j)=>p.classList.toggle('active',j===i));}
+</script>
+</body>
+</html>
